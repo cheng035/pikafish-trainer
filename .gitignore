@@ -1,0 +1,9 @@
+# 引擎二进制与权重由 scripts/get-engine.sh 下载，不入库
+engine/
+
+# 构建产物
+pikafish-trainer
+pikafish-trainer.exe
+
+# 系统杂项
+.DS_Store

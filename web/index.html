@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>皮卡鱼训练器</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>🐟 皮卡鱼训练器</h1>
+  <div class="controls">
+    <label>难度
+      <select id="difficulty"></select>
+    </label>
+    <label>执子
+      <select id="side">
+        <option value="red">红方（先手）</option>
+        <option value="black">黑方（后手）</option>
+      </select>
+    </label>
+    <button id="btn-new" class="primary">新对局</button>
+    <button id="btn-undo">悔棋</button>
+    <button id="btn-hint">提示</button>
+    <label id="llm-toggle-wrap" class="hidden">
+      <input type="checkbox" id="llm-toggle"> AI 详解
+    </label>
+  </div>
+</header>
+
+<main>
+  <div class="board-area">
+    <div class="eval-bar" title="胜率条（红方视角）">
+      <div id="eval-black" class="eval-black"></div>
+      <div id="eval-draw" class="eval-draw"></div>
+      <div id="eval-red" class="eval-red"></div>
+    </div>
+    <div class="board-wrap">
+      <svg id="board" viewBox="0 0 560 620"></svg>
+      <div id="thinking" class="thinking hidden">引擎思考中…</div>
+      <div id="gameover" class="gameover hidden"></div>
+    </div>
+  </div>
+
+  <aside class="panel">
+    <div class="score-line">
+      <div class="score-item red-text">红方胜率 <b id="win-red">–</b></div>
+      <div class="score-item">和棋 <b id="win-draw">–</b></div>
+      <div class="score-item black-text">黑方胜率 <b id="win-black">–</b></div>
+    </div>
+    <div class="score-line">
+      <div class="score-item">局面评分 <b id="score-cp">–</b></div>
+      <div class="score-item" id="score-text">–</div>
+    </div>
+    <div id="hint-box" class="hint-box hidden"></div>
+    <h3>着法记录 <span class="tip">（点击任意一步看点评）</span></h3>
+    <div id="movelist" class="movelist"></div>
+    <div id="explain-box" class="explain-box">
+      开一局，走一步棋，这里会告诉你每步棋的好坏。
+    </div>
+    <div id="llm-box" class="explain-box llm hidden"></div>
+  </aside>
+</main>
+
+<footer>
+  引擎：<a href="https://github.com/official-pikafish/Pikafish" target="_blank">Pikafish</a>（GPL-3.0）
+  · 评分为引擎厘兵值，100 ≈ 一个兵的价值 · 三次重复局面判和（简化规则）
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
