@@ -405,7 +405,8 @@ func (s *Session) State() State {
 	st.Turn = sideName(s.board.Turn)
 	st.PlayerSide = sideName(s.playerSide)
 	st.Difficulty = s.diff.ID
-	st.Plies = s.plies
+	// 开局时 s.plies 为 nil，会被序列化成 null，前端直接读 .length 会崩；统一给空切片
+	st.Plies = append([]Ply{}, s.plies...)
 	st.Eval = s.lastEval()
 	st.Over = s.over
 	st.Result = s.result
